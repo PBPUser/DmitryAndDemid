@@ -26,8 +26,8 @@ public static class DualSenseFeedback
     private static readonly Rgba MenuColor = new(90, 20, 150);
 
     private static readonly Rgba BombFlash = new(255, 255, 255);
-    private static readonly Rgba DeathFlash = new(255, 30, 30);
     private static readonly Rgba ExtendFlash = new(60, 255, 120);
+    private static readonly Rgba DeathFlash = new(255, 30, 30);
     private static readonly Rgba SpellFlash = new(220, 60, 255);
     private static readonly Rgba CaptureFlash = new(255, 220, 80);
     private static readonly Rgba BossDeathFlash = new(255, 140, 0);
