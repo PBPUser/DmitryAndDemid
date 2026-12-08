@@ -22,8 +22,8 @@ public static class DualSenseFeedback
     // the violet the title screen is built around; the last life turns the whole thing to a warning red.
     private static readonly Rgba GameplayColor = new(20, 70, 220);
     private static readonly Rgba FocusColor = new(0, 190, 200);
-    private static readonly Rgba LastLifeColor = new(200, 20, 40);
     private static readonly Rgba MenuColor = new(90, 20, 150);
+    private static readonly Rgba LastLifeColor = new(200, 20, 40);
 
     private static readonly Rgba BombFlash = new(255, 255, 255);
     private static readonly Rgba ExtendFlash = new(60, 255, 120);
