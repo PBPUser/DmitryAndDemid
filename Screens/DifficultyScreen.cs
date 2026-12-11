@@ -2,8 +2,8 @@ using DmitryAndDemid.Rendering;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 using DmitryAndDemid.Common;
-using DmitryAndDemid.Data;
 using DmitryAndDemid.Utils;
+using DmitryAndDemid.Data;
 using static DmitryAndDemid.Rendering.Gfx;
 
 namespace DmitryAndDemid.Screens;
@@ -11,7 +11,7 @@ namespace DmitryAndDemid.Screens;
 public class DifficultyScreen : MenuScreen
 {
     private GameType GameType;
-    
+
     public DifficultyScreen(GameType gameType) : base()
     {
         RectangleSourceDifficulty = new Rect(0, 0, 240 * Runtime.CurrentRuntime.ScaleF, 120 * Runtime.CurrentRuntime.ScaleF);
@@ -28,7 +28,7 @@ public class DifficultyScreen : MenuScreen
     }
 
     private float TargetHeight;
-    
+
     private static Rect RectangleSelectionSource = new Rect(0, 0, 200, 200);
     private Rect RectangleSelectionTarget;
 
@@ -36,7 +36,7 @@ public class DifficultyScreen : MenuScreen
     private Rect RectangleDestinationDifficultySelect;
     private Rect RectangleDestinationDifficultySelected;
     private Vector2 RectangleShift;
-    
+
     public override void CreateMenu()
     {
         if (GameType.HasFlag(GameType.Default))
@@ -51,7 +51,7 @@ public class DifficultyScreen : MenuScreen
     }
 
     private bool IsFirst = true;
-    
+
     public override void Activated()
     {
         TimeAppearItems = (float)GetTime();
@@ -63,7 +63,7 @@ public class DifficultyScreen : MenuScreen
         TimeDisappearSelected = float.MaxValue;
         base.Activated();
     }
-    
+
     public override void Deactivated()
     {
         TimeDisappearSelected = (float)GetTime() + 0.5f;
@@ -87,7 +87,7 @@ public class DifficultyScreen : MenuScreen
     private float TimeDisappearItems = float.MaxValue;
     private float TimeAppearSelected = float.MinValue;
     private float TimeDisappearSelected = float.MaxValue;
-    
+
     public override void Render()
     {
         DrawBackground();
@@ -97,16 +97,16 @@ public class DifficultyScreen : MenuScreen
         float index = (float)ComputeAnimationIndex();
         float angle = 15f - (index * 15f);
         float elasticAppear = Helper.EaseInOutElasticF(appearState);
-        
+
         RectangleSelectionTarget.Height = TargetHeight * Helper.EaseInOutElasticF(appearState);
-        
-        
+
+
         int sourceIndex = GameType == GameType.Extra ? 4 : 0;
         int x = 0;
         DrawTexturePro(
             Runtime.CurrentRuntime.Textures["MenuItemSelectionGradient1"],
-            RectangleSelectionSource, RectangleSelectionTarget, 
-            Helper.Half * RectangleSelectionTarget.Size, angle+((1-appearState)*60f), 
+            RectangleSelectionSource, RectangleSelectionTarget,
+            Helper.Half * RectangleSelectionTarget.Size, angle+((1-appearState)*60f),
             Rgba.White);
         for (; sourceIndex < MenuItems.Count; sourceIndex++)
         {
@@ -118,29 +118,29 @@ public class DifficultyScreen : MenuScreen
                     RectangleSourceDifficulty with { Y = 120 * Runtime.CurrentRuntime.ScaleF * sourceIndex },
                     RectangleDestinationDifficultySelect with
                     {
-                        Position = RectangleDestinationDifficultySelect.Position - (RectangleShift * (index-x) * elasticAppear) 
-                    }, 
-                    Vector2.Zero, 0f, 
+                        Position = RectangleDestinationDifficultySelect.Position - (RectangleShift * (index-x) * elasticAppear)
+                    },
+                    Vector2.Zero, 0f,
                     Rgba.White);
                 EndShaderMode();
             }
-                
+
             x++;
         }
 
         var xindex = (SelectedIndex > index ? index % 1 - 1 : index % 1);
-        
+
         var rectangleSelected = Helper.Mix(RectangleDestinationDifficultySelected,RectangleDestinationDifficultySelect with
         {
             Position = RectangleDestinationDifficultySelect.Position - RectangleShift * xindex * elasticAppear
         },  Helper.EaseInOutElasticF(appearSelected2));
-        
+
         Helper.BeginContrastShader(MathF.Abs(SelectedIndex-index), appearSelected);
         DrawTexturePro(
             Runtime.CurrentRuntime.Textures["difficulties.png"],
             RectangleSourceDifficulty with { Y = GameType == GameType.Extra ? 480 * Runtime.CurrentRuntime.ScaleF : 120 * Runtime.CurrentRuntime.ScaleF * SelectedIndex },
-            rectangleSelected, 
-            Vector2.Zero, 0f, 
+            rectangleSelected,
+            Vector2.Zero, 0f,
             Rgba.White);
         EndShaderMode();
         DrawTitle();
