@@ -15,8 +15,8 @@ public class DifficultyScreen : MenuScreen
     public DifficultyScreen(GameType gameType) : base()
     {
         RectangleSourceDifficulty = new Rect(0, 0, 240 * Runtime.CurrentRuntime.ScaleF, 120 * Runtime.CurrentRuntime.ScaleF);
-        SetBackground(Runtime.CurrentRuntime.Textures["MenuBackground"]);
         SetTitle(Runtime.CurrentRuntime.Textures["rang_select.png"]);
+        SetBackground(Runtime.CurrentRuntime.Textures["MenuBackground"]);
         GameType = gameType;
         LoopList = false;
         HorizontalDirectionNavigation = true;
