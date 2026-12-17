@@ -66,8 +66,8 @@ public class DifficultyScreen : MenuScreen
 
     public override void Deactivated()
     {
-        TimeDisappearSelected = (float)GetTime() + 0.5f;
         TimeDisappearItems = (float)GetTime() + 0.5f;
+        TimeDisappearSelected = (float)GetTime() + 0.5f;
         base.Deactivated();
     }
 
