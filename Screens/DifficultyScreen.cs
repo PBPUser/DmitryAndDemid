@@ -22,8 +22,8 @@ public class DifficultyScreen : MenuScreen
         HorizontalDirectionNavigation = true;
         RectangleSelectionTarget = Helper.Scale(new Rect(310, 220, 220, 120), Runtime.CurrentRuntime.Scale);
         TargetHeight = RectangleSelectionTarget.Height;
-        RectangleDestinationDifficultySelected = Helper.Scale(new Rect(220, 400, 160, 80), Runtime.CurrentRuntime.Scale);
         RectangleDestinationDifficultySelect = Helper.Scale(new Rect(200, 170, 240, 120), Runtime.CurrentRuntime.Scale);
+        RectangleDestinationDifficultySelected = Helper.Scale(new Rect(220, 400, 160, 80), Runtime.CurrentRuntime.Scale);
         RectangleShift = new Vector2(300, 40) * (float)Runtime.CurrentRuntime.Scale;
     }
 
